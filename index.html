@@ -373,6 +373,25 @@
       justify-content: space-between;
     }
 
+    .footer-credit {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-credit a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .footer-credit a:hover {
+      color: var(--accent-hover);
+    }
+
     @media (min-width: 768px) {
       .hero {
         padding: 48px 0 32px;
@@ -516,9 +535,14 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Sinar Harian · Studi Kasus Mini Portofolio Digital Skill Fair 56.0 by Dibimbing</span>
-      <span>Data produk demo publik via DummyJSON (tanpa API key).</span>
+    <div class="container">
+      <div class="footer-inner">
+        <span>Sinar Harian · Studi Kasus Mini Portofolio Digital Skill Fair 56.0 by Dibimbing</span>
+        <span>Data produk demo publik via DummyJSON (tanpa API key).</span>
+      </div>
+      <div class="footer-credit">
+        Dibuat oleh <a href="https://github.com/Fadhol1" target="_blank" rel="noopener noreferrer">Naufal Fadhil Wibadi</a> (GitHub: @Fadhol1)
+      </div>
     </div>
   </footer>
 </body>
