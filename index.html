@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sinar Harian — Studi Kasus Katalog Digital UMKM</title>
+  <meta name="description" content="Studi kasus katalog produk digital untuk UMKM Sinar Harian: cek produk, harga Rupiah, dan status stok sebelum menghubungi admin via WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-warm: #f6f5f0;
+      --surface: #ffffff;
+      --surface-soft: #efede4;
+      --ink: #1b221e;
+      --ink-muted: #545d58;
+      --accent: #114b3c;
+      --accent-hover: #0c382d;
+      --accent-soft: #e6f0ec;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --border: #e2dfd5;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(17, 75, 60, 0.05);
+      --shadow-md: 0 10px 30px rgba(17, 75, 60, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-warm);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid #0d9488;
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header sticky ringan */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(246, 245, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 4vw, 2.55rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 0 0 22px;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 60ch;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 13px 22px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 14px rgba(17, 75, 60, 0.22);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--surface-soft);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e6e2d6;
+    }
+
+    /* Ringkasan Cepat di sebelah hero */
+    .snapshot-card {
+      background-color: var(--accent);
+      color: #f6f5f0;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .snapshot-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b7d7cc;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .snapshot-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .snapshot-item {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .snapshot-item strong {
+      display: block;
+      font-size: 0.84rem;
+      color: #d6ece4;
+      margin-bottom: 2px;
+    }
+
+    .snapshot-item span {
+      font-size: 0.92rem;
+      color: #ffffff;
+    }
+
+    /* Masalah & Solusi */
+    .section {
+      padding: 18px 0 32px;
+    }
+
+    .section-heading {
+      margin: 0 0 16px;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .tag-problem {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .tag-solution {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .panel h2 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      letter-spacing: -0.015em;
+    }
+
+    .panel p {
+      margin: 0 0 12px;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink);
+      font-size: 0.92rem;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Keputusan Produk / Fitur Utama */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .feature-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      margin-top: 12px;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 48px 0 32px;
+      }
+
+      .hero-card {
+        padding: 36px 34px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.45fr 1fr;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="Beranda Sinar Harian">
+        <span class="brand-mark" aria-hidden="true">SH</span>
+        <span>Sinar Harian</span>
+      </a>
+      <a href="./katalog.html" class="nav-cta">
+        Buka Katalog
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="eyebrow">Mini Portofolio Digital Skill Fair 56.0 · Dibimbing</div>
+          <h1 id="hero-title">Katalog Digital UMKM Sinar Harian</h1>
+          <p class="hero-lead">
+            Studi kasus transformasi etalase chat WhatsApp menjadi katalog web cepat untuk toko kebutuhan harian,
+            perawatan diri, parfum, dan perabot kecil rumah tangga. Pelanggan bisa langsung mengecek produk,
+            harga Rupiah bulat, dan status stok sebelum mengirim pesan ke admin.
+          </p>
+          <div class="cta-group">
+            <a href="./katalog.html" class="btn-primary">
+              Lihat Katalog Produk
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#ringkasan-kasus" class="btn-secondary">
+              Baca Ringkasan Studi Kasus
+            </a>
+          </div>
+        </div>
+
+        <aside class="snapshot-card" aria-label="Profil UMKM dan Target Pengguna">
+          <div>
+            <p class="snapshot-title">Profil Studi Kasus</p>
+            <ul class="snapshot-list">
+              <li class="snapshot-item">
+                <strong>Nama Usaha</strong>
+                <span>Sinar Harian — Kebutuhan Harian &amp; Rumah Tangga</span>
+              </li>
+              <li class="snapshot-item">
+                <strong>Target Pelanggan</strong>
+                <span>Anak kos, pekerja kantoran, &amp; ibu rumah tangga</span>
+              </li>
+              <li class="snapshot-item">
+                <strong>Stack Teknis</strong>
+                <span>React 18 + Babel Standalone (Statis, siap deploy Vercel)</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ringkasan-kasus" class="section" aria-labelledby="masalah-solusi-title">
+      <h2 id="masalah-solusi-title" class="section-heading">Masalah Lapangan &amp; Solusi yang Dibangun</h2>
+      <div class="two-col">
+        <article class="panel">
+          <span class="panel-tag tag-problem">Kondisi Awal (Masalah UMKM)</span>
+          <h2>Admin Kewalahan Menjawab Chat Berulang</h2>
+          <p>
+            Sebelumnya, Sinar Harian mengirim foto produk satu per satu lewat WhatsApp setiap kali ada calon pembeli bertanya.
+          </p>
+          <ul class="bullet-list">
+            <li>Pelanggan kesulitan mencari atau membandingkan produk yang tersedia.</li>
+            <li>Admin harus menjawab pertanyaan harga dan sisa stok yang sama berulang kali setiap hari.</li>
+            <li>Riwayat chat menumpuk sehingga pesanan berisiko tertukar atau lambat dibalas.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <span class="panel-tag tag-solution">Solusi Katalog Web</span>
+          <h2>Cek Mandiri Dulu, Pesan Rapi via WhatsApp</h2>
+          <p>
+            Halaman katalog mandiri memindahkan proses pencarian awal ke web yang ringan dan ramah layar HP:
+          </p>
+          <ul class="bullet-list">
+            <li>Kategori berbahasa Indonesia, pencarian instan, filter stok tersedia, dan urutan harga.</li>
+            <li>Harga tampil dalam nominal Rupiah bulat agar langsung terasa wajar bagi pembeli lokal.</li>
+            <li>Tombol WhatsApp otomatis menyusun format pesan lengkap dengan nama, kategori, dan harga produk.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="keputusan-desain-title">
+      <h2 id="keputusan-desain-title" class="section-heading">Keputusan Bisnis di Balik Katalog</h2>
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3>Harga Rupiah Bulat (Kelipatan Rp500)</h3>
+          <p>
+            Pembeli UMKM lokal terbiasa menilai kewajaran harga dalam Rupiah bulat, bukan pecahan desimal atau kurs USD mentah.
+          </p>
+        </article>
+        <article class="feature-card">
+          <h3>Produk Stok Habis Tetap Ditampilkan</h3>
+          <p>
+            Item stok 0 tetap muncul dengan badge <strong>Stok Habis</strong> dan tombol <strong>Tanya Restock via WA</strong> agar pelanggan tahu toko tetap menjualnya.
+          </p>
+        </article>
+        <article class="feature-card">
+          <h3>Siap Kondisi Jaringan Nyata</h3>
+          <p>
+            Menyediakan skeleton shimmer saat memuat, pesan ramah plus tombol <strong>Coba Lagi</strong> saat offline, dan tombol reset saat pencarian kosong.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Sinar Harian · Studi Kasus Mini Portofolio Digital Skill Fair 56.0 by Dibimbing</span>
+      <span>Data produk demo publik via DummyJSON (tanpa API key).</span>
+    </div>
+  </footer>
+</body>
+</html>
